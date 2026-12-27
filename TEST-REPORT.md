@@ -1,0 +1,10 @@
+# Pattern Workshop — pre-publication verification
+Tested 27 December 2026 with Node v24.24.0 and Chromium 158.0.8127.0.
+
+- **Seven core test groups passed**: three matching rules; dimension/palette validation; explicit eligibility filtering; expired/budget/ordinary keys; one-question parsing; malformed tile plans; private-guide isolation.
+- **162 Chromium assertions passed**. Full offline lesson in three rule families; deterministic 15/16 first attempt and 20/20 wider transfer; keyboard placement, cell-level coaching, actual sequential animation and reduced-motion path; 1440px desktop, 390px and 320px phones; no horizontal overflow. Screenshots inspected.
+- **Mocked integration**: OAuth PKCE S256, proof of verifier/challenge match, state mismatch and cancellation, callback cleanup/no key persistence; ordinary and Quest-only keys, unrestricted and capped key budgets, changed/paid-only/no-JSON/catalog-excluded models, explicit consent on each generation, approval reset on edits/model refresh/change, zero-budget rejection, malformed one-question and dimension output, 402/no retry, cancellation preserving state, model request and private-rule exclusion verified. All external requests intercepted; no actual Pollinations sign-in, credential issuance, live model requests, or Pollen spending.
+- **Standalone offline preview** tested from file:// through an entire lesson, coaching and transfer; live controls disabled, all network blocked and zero JS errors.
+- At the time of these tests, no public repository, deployment, issue, pull request, or app submission had been created. Real provider behavior remains to be confirmed by an authorized visitor on a real HTTPS deployment.
+
+Runtime files are plain static HTML/CSS/JavaScript without dependencies, analytics or extra backend. Browser tests use a developer-installed Playwright + Chromium (test tooling, not part of shipped source). On your machine, install Playwright and its Chromium or set CHROMIUM_BIN to your existing compatible headless Chromium executable.

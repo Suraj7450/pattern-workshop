@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://enter.pollinations.ai https://gen.pollinations.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pattern Workshop — Teach by doing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>pattern<span class="lighter">workshop</span></span></a>
+  <span class="header-tag">A TEACHING STUDIO / 01</span>
+  <button id="connect" class="outline">Connect Pollinations</button>
+</header>
+<main>
+  <div class="intro">
+    <div><p class="eyebrow">LEARN BY TEACHING</p><h1>Little tiles.<br><em>Big lessons.</em></h1><p class="lede">Teach an AI apprentice a pattern with your own example. Watch its tiles appear, coach it, and see if it can transfer the lesson to a bigger board.</p></div>
+    <div class="hero-tile" aria-hidden="true"><div class="hero-grid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><span>LESSON OBJECT / 001<br><strong>Pattern intelligence</strong></span></div>
+  </div>
+  <div class="mode-panel">
+    <div><span class="status-dot" aria-hidden="true"></span><strong id="mode-label">Offline rehearsal</strong><small id="connection-status">A scripted apprentice for practice. No requests or credits.</small></div>
+    <div class="mode-buttons"><button type="button" id="demo-mode" class="mode selected" aria-pressed="true">Rehearsal</button><button type="button" id="live-mode" class="mode" aria-pressed="false">Live apprentice</button></div>
+  </div>
+  <div id="models" class="panel compact hidden">
+    <div class="model-row"><label for="model-select">Quest-eligible text model</label><select id="model-select" disabled><option>No connected model</option></select><button id="refresh-models" class="outline small" disabled>Refresh</button></div>
+    <p class="fine" id="models-note">Only verified official, non-paid-only text models. No API calls until you approve a studio step.</p>
+  </div>
+  <p id="alert" class="alert hidden" role="alert"></p>
+  <ol class="steps" aria-label="Lesson progress"><li id="step-teach" class="active"><span>01</span>Teach</li><li id="step-question"><span>02</span>Clarify</li><li id="step-coach"><span>03</span>Coach</li><li id="step-transfer"><span>04</span>Transfer</li></ol>
+  <section class="stage panel" id="teach-stage" aria-labelledby="teach-title">
+    <div class="section-head"><div><p class="eyebrow">YOUR TURN</p><h2 id="teach-title">Make a teaching tile.</h2></div><span class="badge">3 × 3</span></div>
+    <div class="lesson-tabs" aria-label="Choose a private scoring rule">
+      <button id="rule-checker" type="button" data-rule="checker" class="lesson selected" aria-pressed="true"><span class="mini-grid checker" aria-hidden="true"></span><div><b>Checkerboard</b><small>Two colours alternate</small></div></button>
+      <button id="rule-columns" type="button" data-rule="columns" class="lesson" aria-pressed="false"><span class="mini-grid columns" aria-hidden="true"></span><div><b>Vertical weave</b><small>Colours repeat by column</small></div></button>
+      <button id="rule-diagonal" type="button" data-rule="diagonal" class="lesson" aria-pressed="false"><span class="mini-grid diagonal" aria-hidden="true"></span><div><b>Diagonal rhythm</b><small>Three colours step across</small></div></button>
+    </div>
+    <div class="workspace">
+      <div class="board-side"><div class="board-top"><span>TEACHER'S EXAMPLE</span><button class="linkish" id="fill-example">Use starter</button></div><div id="teacher-board" class="board teacher-board" aria-label="Your 3 by 3 example"></div><div class="palette" id="palette" aria-label="Tile colours"></div><p class="fine">Select a colour, then place it on any square. Press Enter or Space to place from the keyboard.</p></div>
+      <div class="task-side">
+        <p class="overline">PRIVATE CHECKING GUIDE</p><div class="guide"><span id="rule-icon" aria-hidden="true">◈</span><div><b id="rule-title">Checkerboard</b><p id="rule-guide"></p></div></div>
+        <label for="instruction">Explain the pattern in your own words</label><textarea id="instruction" rows="4" maxlength="400" placeholder="Start in the top left. Then…"></textarea>
+        <p class="fine">Only teach the craft. Do not enter names, personal details or other sensitive information.</p>
+        <p id="board-check" class="validation" aria-live="polite"></p>
+        <div id="consent-teach" class="consent hidden"></div>
+        <button id="ask" type="button" class="primary wide" disabled>Ask apprentice <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+  <section id="question-stage" class="panel stage hidden" aria-labelledby="question-title">
+    <div class="section-head"><div><p class="eyebrow">ONE QUESTION</p><h2 id="question-title">A curious apprentice.</h2></div><span class="badge">4 × 4 next</span></div>
+    <div class="apprentice"><div class="face" aria-hidden="true"><i></i><i></i><b></b></div><div><b>INK / APPRENTICE</b><p id="question"></p></div></div>
+    <label for="answer">Your answer</label><textarea id="answer" maxlength="300" rows="3" placeholder="Clarify your rule, not personal information…"></textarea>
+    <p class="fine">The apprentice gets your example, instructions, and this answer — not the checking guide.</p>
+    <div id="consent-attempt" class="consent hidden"></div>
+    <button id="attempt" class="primary wide" disabled>Watch the first attempt <span aria-hidden="true">→</span></button>
+  </section>
+  <section id="coach-stage" class="panel stage hidden" aria-labelledby="coach-title">
+    <div class="section-head"><div><p class="eyebrow">IN THE MAKING</p><h2 id="coach-title">See what stuck.</h2></div><span class="badge">4 × 4</span></div>
+    <div class="workspace">
+      <div class="board-side"><div class="board-top"><span>APPRENTICE'S FIRST TRY</span><span id="attempt-count"></span></div><div id="attempt-board" class="board" aria-label="Apprentice first attempt"></div><div class="board-key"><span><i class="ok"></i>Matches guide</span><span><i class="wrong"></i>Needs coaching</span></div><p class="fine">Wrong tiles are marked only after the last tile is laid. Select a tile to coach.</p></div>
+      <div class="task-side"><div class="score-card"><span>LESSON SCORE</span><strong id="first-score">—</strong><p id="first-explanation"></p></div><label for="correction">Coach the apprentice</label><p id="tile-hint" class="fine">Select a tile to see the rule-based correction.</p><textarea id="correction" maxlength="350" rows="3" placeholder="Explain one mistake, or encourage the apprentice to try a bigger board."></textarea>
+      <div id="consent-transfer" class="consent hidden"></div><button id="transfer" class="primary wide" disabled>Test a new board <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+  <section id="transfer-stage" class="panel stage hidden" aria-labelledby="transfer-title">
+    <div class="section-head"><div><p class="eyebrow">TRANSFER TEST</p><h2 id="transfer-title">A bigger canvas.</h2></div><span class="badge">5 × 4 · New palette</span></div>
+    <div class="workspace">
+      <div class="board-side"><div class="board-top"><span>NEW APPRENTICE BOARD</span><span id="transfer-count"></span></div><div id="transfer-board" class="board transfer-board" aria-label="Apprentice transfer attempt"></div><div class="board-key"><span><i class="ok"></i>Matches guide</span><span><i class="wrong"></i>Needs coaching</span></div></div>
+      <div class="task-side"><div class="score-card"><span>TRANSFER SCORE</span><strong id="final-score">—</strong><p id="final-explanation"></p></div><div id="comparison" class="comparison"></div><p class="fine">Scores are calculated locally, tile by tile, against the private checking guide. They do not measure intelligence or general learning.</p><button id="new-lesson" class="primary wide">Start another lesson <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+  <div class="footer-card"><div><b>No lesson history saved.</b><p>No lesson or credential is saved by this app beyond temporary OAuth state. Live lesson content goes only to Pollinations for the request you approve.</p></div><button id="reset" class="outline">Reset lesson</button></div>
+</main>
+<footer><span>Pattern Workshop · independent prototype</span><span>Powered by Pollinations when connected · <a href="https://enter.pollinations.ai/keys" target="_blank" rel="noopener noreferrer">Manage key access</a></span></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
