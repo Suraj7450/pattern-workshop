@@ -16,7 +16,8 @@ export function eligibleModels(body){
   if(!Array.isArray(body)) throw new Error("Unexpected model catalog. No generation request was sent.");
   return body.filter(m=>m&&typeof m.name==="string"&&m.name.length>0&&m.name.length<150&&
     m.category==="text"&&m.paid_only===false&&m.community===false&&!m.agent&&!m.alpha&&
-    m.health?.status!=="down"&&m.health?.listed!==false&&m.supports_structured_output===true&&
+    m.health?.status!=="down"&&m.health?.listed!==false&&m.supports_structured_output!==false&&
+    Array.isArray(m.supported_parameters)&&m.supported_parameters.includes("response_format")&&
     !(m.pending_change?.paid_only===true&&(!Number.isFinite(Date.parse(m.pending_change.effective_at))||Date.parse(m.pending_change.effective_at)<=Date.now()))&&
     (m.output_modalities===undefined||Array.isArray(m.output_modalities)&&m.output_modalities.includes("text"))&&(m.input_modalities===undefined||Array.isArray(m.input_modalities)&&m.input_modalities.includes("text"))&&
     (!m.max_completion_tokens||m.max_completion_tokens>=800));

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {RULES,expected,validateGrid,score,eligibleModels,parseQuestion,parseAttempt,verifyKey,makeMessages,authoredResult} from "./core.mjs";
-const good={name:"official/example",category:"text",paid_only:false,community:false,agent:false,alpha:false,supports_structured_output:true,health:{status:"healthy",listed:true},input_modalities:["text"],output_modalities:["text"],max_completion_tokens:800};
+const good={name:"official/example",category:"text",paid_only:false,community:false,agent:false,alpha:false,supported_parameters:["response_format"],health:{status:"healthy",listed:true},input_modalities:["text"],output_modalities:["text"],max_completion_tokens:800};
 test("all three authored patterns score correctly and transfer to a wider board",()=>{
   for(const rule of Object.keys(RULES)){assert.equal(score(rule,expected(rule,3,3)).percent,100);const first=authoredResult("attempt",rule);assert.equal(score(rule,first.grid).matches,15);const transfer=authoredResult("transfer",rule);assert.equal(score(rule,transfer.grid).total,20);assert.equal(score(rule,transfer.grid).percent,100);}
 });
@@ -9,8 +9,9 @@ test("grid shape and palette are enforced",()=>{
   const grid=expected("checker",4,4);assert(validateGrid(grid,4,4,["A","B"]));for(const bad of [null,[],[...grid,grid[0]],grid.map(r=>[...r,"A"]),[["C"],...grid.slice(1)],grid.map(r=>r.map(()=>"C"))])assert.equal(validateGrid(bad,4,4,["A","B"]),false);
 });
 test("visible paid-only, community, agent, down, unsupported or insufficient output models are excluded",()=>{
-  const invalids=[{paid_only:true},{paid_only:undefined},{community:true},{community:undefined},{agent:true},{alpha:true},{category:"image"},{supports_structured_output:false},{supports_structured_output:undefined},{health:{status:"down"}},{health:{listed:false}},{output_modalities:["audio"]},{input_modalities:{}},{max_completion_tokens:50},{name:""},{pending_change:{paid_only:true,effective_at:"2001-01-01T00:00:00Z"}}];
-  assert.deepEqual(eligibleModels([good,...invalids.map(x=>({...good,...x})),null]),[good]);assert.throws(()=>eligibleModels({data:[good]}));
+  const invalids=[{paid_only:true},{paid_only:undefined},{community:true},{community:undefined},{agent:true},{alpha:true},{category:"image"},{supports_structured_output:false},{supported_parameters:undefined},{supported_parameters:[]},{supported_parameters:["temperature"]},{supported_parameters:"response_format"},{supported_parameters:null},{health:{status:"down"}},{health:{listed:false}},{output_modalities:["audio"]},{input_modalities:{}},{max_completion_tokens:50},{name:""},{pending_change:{paid_only:true,effective_at:"2001-01-01T00:00:00Z"}}];
+  const explicit={...good,name:"official/explicit",supports_structured_output:true};
+  assert.deepEqual(eligibleModels([good,explicit,...invalids.map(x=>({...good,...x})),null]),[good,explicit]);assert.throws(()=>eligibleModels({data:[good]}));
   assert.equal(eligibleModels([{...good,pending_change:{paid_only:true,effective_at:"2099-01-01T00:00:00Z"}}]).length,1);
 });
 test("normal / Quest-only keys and unlimited budgets are accepted; invalid or expired keys fail",()=>{
